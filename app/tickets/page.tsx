@@ -20,23 +20,36 @@ export default async function Tickets() {
     messagesByTicket.set(message.ticket_id, messages);
   }
   return (
-    <>
-      <header className="page-header">
+    <section className="workspace">
+      <header className="workspace-header">
         <div>
-          <h1>{agent ? "All tickets" : "Ticket"}</h1>
+          <p className="eyebrow">Support Desk</p>
+          <h1>{agent ? "All tickets" : "Your support"}</h1>
           <p>{agent ? "Review and answer open tickets." : "Raise a ticket and view its reply history."}</p>
         </div>
         <form action={logout}><button type="submit" className="secondary">Log out</button></form>
       </header>
       {!agent && (
-        <form action={createTicket}>
-          <input name="title" placeholder="What is the problem?" maxLength={150} required />
-          <textarea name="body" placeholder="Details" rows={4} maxLength={4000} required />
-          <button>Create ticket</button>
-        </form>
+        <section className="create-panel">
+          <div>
+            <p className="eyebrow">New request</p>
+            <h2>How can we help?</h2>
+            <p>Share the details below and receive a considered response from our AI support assistant.</p>
+          </div>
+          <form action={createTicket}>
+            <input name="title" placeholder="What is the problem?" aria-label="Ticket title" maxLength={150} required />
+            <textarea name="body" placeholder="Describe the issue in detail..." aria-label="Ticket details" rows={4} maxLength={4000} required />
+            <button>Create ticket</button>
+          </form>
+        </section>
       )}
-      {rows.length === 0 && <p>No tickets yet.</p>}
-      {rows.length > 0 && <h2>{agent ? "Ticket history" : "Your ticket history"}</h2>}
+      {rows.length === 0 && <p className="empty-state">No tickets yet. Your support history will appear here.</p>}
+      {rows.length > 0 && (
+        <div className="history-heading">
+          <h2>{agent ? "Ticket history" : "Your ticket history"}</h2>
+          <p>{rows.length} {rows.length === 1 ? "ticket" : "tickets"}</p>
+        </div>
+      )}
       <div className="ticket-list">
         {rows.map((t) => {
           const messages = messagesByTicket.get(t.id) ?? [];
@@ -59,6 +72,6 @@ export default async function Tickets() {
           );
         })}
       </div>
-    </>
+    </section>
   );
 }

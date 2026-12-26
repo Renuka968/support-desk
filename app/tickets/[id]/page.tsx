@@ -26,10 +26,11 @@ export default async function TicketDetail({
   const agent = user.role === "agent";
 
   return (
-    <section className="ticket-detail">
+    <section className="workspace ticket-detail">
       <div className="ticket-detail-header">
         <div>
           <a href="/tickets">&larr; Back to tickets</a>
+          <p className="eyebrow">Ticket conversation</p>
           <h1>{ticket.title}</h1>
           <p>{ticket.body}</p>
         </div>
@@ -37,7 +38,7 @@ export default async function TicketDetail({
       </div>
 
       {agent && ticket.status === "open" && (
-        <div>
+        <div className="agent-tools">
           <form action={draftReply}>
             <input type="hidden" name="id" value={ticketId} />
             <button>Suggest reply</button>

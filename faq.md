@@ -1,0 +1,3 @@
+- Password reset: use "Forgot password" on the sign-in page. The link lasts 30 minutes.
+- Refunds: allowed within 7 days of purchase. Processing takes 5 working days.
+- Support hours: Monday to Friday, 9 am to 6 pm IST.
